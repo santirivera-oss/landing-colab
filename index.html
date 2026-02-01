@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BilletesMX - Detector de Billetes para Personas con Discapacidad Visual</title>
+    <meta name="description" content="Sistema de detección de billetes mexicanos mediante inteligencia artificial, diseñado para personas con discapacidad visual.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        'neutral': {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#171717',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        .icon { width: 24px; height: 24px; }
+        .icon-lg { width: 32px; height: 32px; }
+        .icon-xl { width: 48px; height: 48px; }
+    </style>
+</head>
+<body class="font-sans text-neutral-800 bg-white">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 bg-white border-b border-neutral-200 z-50">
+        <nav class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white text-xl">💵</span>
+                    </div>
+                    <span class="font-bold text-xl text-neutral-900">BilletesMX</span>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#problema" class="text-neutral-600 hover:text-primary-600 transition-colors">Problema</a>
+                    <a href="#solucion" class="text-neutral-600 hover:text-primary-600 transition-colors">Solución</a>
+                    <a href="#caracteristicas" class="text-neutral-600 hover:text-primary-600 transition-colors">Características</a>
+                    <a href="#tecnologia" class="text-neutral-600 hover:text-primary-600 transition-colors">Tecnología</a>
+                    <a href="#documentacion" class="text-neutral-600 hover:text-primary-600 transition-colors">Documentación</a>
+                </div>
+                
+                <a href="#descargar" class="hidden md:inline-flex items-center gap-2 bg-primary-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-primary-700 transition-colors">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Descargar
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+                        <i data-lucide="accessibility" class="w-4 h-4"></i>
+                        Tecnología Accesible
+                    </div>
+                    
+                    <h1 class="text-4xl lg:text-5xl font-bold text-neutral-900 leading-tight mb-6">
+                        Detector de Billetes Mexicanos con 
+                        <span class="text-primary-600">Inteligencia Artificial</span>
+                    </h1>
+                    
+                    <p class="text-lg text-neutral-600 mb-8 leading-relaxed">
+                        Sistema de reconocimiento visual diseñado para ayudar a personas con discapacidad visual 
+                        a identificar billetes mexicanos de forma autónoma, segura y confiable.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#descargar" class="inline-flex items-center gap-2 bg-primary-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            Descargar Aplicación
+                        </a>
+                        <a href="#como-funciona" class="inline-flex items-center gap-2 bg-neutral-100 text-neutral-700 px-6 py-3 rounded-lg font-medium hover:bg-neutral-200 transition-colors">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            Ver cómo funciona
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-6 mt-10 pt-10 border-t border-neutral-200">
+                        <div>
+                            <div class="text-3xl font-bold text-neutral-900">98%</div>
+                            <div class="text-sm text-neutral-500">Precisión</div>
+                        </div>
+                        <div class="w-px h-12 bg-neutral-200"></div>
+                        <div>
+                            <div class="text-3xl font-bold text-neutral-900">6</div>
+                            <div class="text-sm text-neutral-500">Denominaciones</div>
+                        </div>
+                        <div class="w-px h-12 bg-neutral-200"></div>
+                        <div>
+                            <div class="text-3xl font-bold text-neutral-900">&lt;2s</div>
+                            <div class="text-sm text-neutral-500">Tiempo de respuesta</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="bg-neutral-100 rounded-2xl p-8">
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <div class="bg-neutral-900 rounded-lg p-4 mb-4" style="aspect-ratio: 4/3;">
+                                <div class="w-full h-full flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="text-6xl mb-2">💵</div>
+                                        <div class="text-white text-sm">Vista de cámara</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                                <div class="text-3xl font-bold text-green-700">$500</div>
+                                <div class="text-green-600 font-medium">✓ Confirmado</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problema Section -->
+    <section id="problema" class="py-20 px-6 bg-neutral-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-4">El Problema</h2>
+                <p class="text-lg text-neutral-600">
+                    La independencia financiera es un derecho fundamental que no debería verse limitado por una discapacidad.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl border border-neutral-200">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="eye-off" class="icon-lg text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-neutral-900 mb-3">Identificación imposible</h3>
+                    <p class="text-neutral-600">
+                        Los billetes mexicanos no cuentan con elementos táctiles suficientes para distinguir 
+                        denominaciones de forma confiable.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl border border-neutral-200">
+                    <div class="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="icon-lg text-orange-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-neutral-900 mb-3">Dependencia de terceros</h3>
+                    <p class="text-neutral-600">
+                        Las personas con discapacidad visual deben confiar en otros para identificar 
+                        el valor de sus billetes, perdiendo autonomía.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl border border-neutral-200">
+                    <div class="w-14 h-14 bg-yellow-50 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="alert-triangle" class="icon-lg text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-neutral-900 mb-3">Vulnerabilidad a fraudes</h3>
+                    <p class="text-neutral-600">
+                        La imposibilidad de verificar denominaciones expone a las personas ciegas 
+                        a posibles engaños en transacciones cotidianas.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-white rounded-xl border border-neutral-200 p-8">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-primary-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="bar-chart-3" class="icon text-primary-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-neutral-900 mb-2">Contexto en México</h4>
+                        <p class="text-neutral-600">
+                            Según el INEGI, en México hay más de <strong>2.2 millones de personas</strong> con 
+                            algún tipo de discapacidad visual. Muchas de ellas enfrentan diariamente el reto 
+                            de manejar efectivo sin poder verificar su valor de forma independiente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solución Section -->
+    <section id="solucion" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-4">Nuestra Solución</h2>
+                <p class="text-lg text-neutral-600">
+                    Un sistema de reconocimiento visual que utiliza inteligencia artificial para 
+                    identificar billetes mexicanos y comunicar el resultado mediante audio.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="camera" class="icon text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-neutral-900 mb-2">Captura de imagen</h3>
+                                <p class="text-neutral-600">
+                                    El usuario coloca el billete frente a la cámara del dispositivo. 
+                                    No requiere alineación perfecta.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="cpu" class="icon text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-neutral-900 mb-2">Procesamiento con IA</h3>
+                                <p class="text-neutral-600">
+                                    Un modelo de machine learning entrenado con miles de imágenes 
+                                    analiza y clasifica el billete en milisegundos.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield-check" class="icon text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-neutral-900 mb-2">Verificación múltiple</h3>
+                                <p class="text-neutral-600">
+                                    El sistema requiere múltiples confirmaciones antes de anunciar 
+                                    el resultado, eliminando falsos positivos.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="volume-2" class="icon text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-neutral-900 mb-2">Respuesta por voz</h3>
+                                <p class="text-neutral-600">
+                                    El resultado se comunica mediante síntesis de voz en español mexicano, 
+                                    acompañado de vibración táctil.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-neutral-50 rounded-2xl p-8">
+                        <h4 class="text-lg font-semibold text-neutral-900 mb-6">Denominaciones soportadas</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white rounded-lg p-4 border border-neutral-200">
+                                <div class="text-2xl font-bold text-blue-600">$20</div>
+                                <div class="text-sm text-neutral-500">Veinte pesos</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-neutral-200">
+                                <div class="text-2xl font-bold text-pink-600">$50</div>
+                                <div class="text-sm text-neutral-500">Cincuenta pesos</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-neutral-200">
+                                <div class="text-2xl font-bold text-orange-600">$100</div>
+                                <div class="text-sm text-neutral-500">Cien pesos</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-neutral-200">
+                                <div class="text-2xl font-bold text-green-600">$200</div>
+                                <div class="text-sm text-neutral-500">Doscientos pesos</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-neutral-200">
+                                <div class="text-2xl font-bold text-cyan-600">$500</div>
+                                <div class="text-sm text-neutral-500">Quinientos pesos</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-neutral-200">
+                                <div class="text-2xl font-bold text-purple-600">$1000</div>
+                                <div class="text-sm text-neutral-500">Mil pesos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Características Section -->
+    <section id="caracteristicas" class="py-20 px-6 bg-neutral-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-4">Características Principales</h2>
+                <p class="text-lg text-neutral-600">
+                    Diseñado desde cero pensando en accesibilidad y facilidad de uso.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="check-circle-2" class="icon text-green-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Triple confirmación</h3>
+                    <p class="text-sm text-neutral-600">
+                        Requiere 3 lecturas idénticas antes de confirmar, evitando errores.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="volume-2" class="icon text-blue-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Audio en español</h3>
+                    <p class="text-sm text-neutral-600">
+                        Voz sintetizada clara que anuncia la denominación detectada.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="vibrate" class="icon text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Retroalimentación táctil</h3>
+                    <p class="text-sm text-neutral-600">
+                        Patrones de vibración que indican el estado de la detección.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="rotate-3d" class="icon text-orange-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Cualquier orientación</h3>
+                    <p class="text-sm text-neutral-600">
+                        Detecta billetes en cualquier ángulo: 0°, 90°, 180° o 270°.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="wifi-off" class="icon text-red-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Funciona offline</h3>
+                    <p class="text-sm text-neutral-600">
+                        Una vez cargado, no requiere conexión a internet para funcionar.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-cyan-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="ban" class="icon text-cyan-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Cero falsos positivos</h3>
+                    <p class="text-sm text-neutral-600">
+                        Clase "nada" entrenada para evitar detecciones cuando no hay billete.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="icon text-yellow-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Tiempo real</h3>
+                    <p class="text-sm text-neutral-600">
+                        Procesamiento en menos de 2 segundos por detección.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-indigo-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="history" class="icon text-indigo-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Historial y suma</h3>
+                    <p class="text-sm text-neutral-600">
+                        Registro de billetes detectados con acumulador de total.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200">
+                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="accessibility" class="icon text-teal-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Modo accesible</h3>
+                    <p class="text-sm text-neutral-600">
+                        Interfaz simplificada con botón gigante para usuarios ciegos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona Section -->
+    <section id="como-funciona" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-4">Cómo Funciona</h2>
+                <p class="text-lg text-neutral-600">
+                    Un proceso simple de 4 pasos diseñado para máxima accesibilidad.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-white">1</span>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Abrir la aplicación</h3>
+                    <p class="text-sm text-neutral-600">
+                        Abre la app en tu celular. La cámara se activa automáticamente.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-white">2</span>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Colocar el billete</h3>
+                    <p class="text-sm text-neutral-600">
+                        Posiciona el billete frente a la cámara. No importa la orientación.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-white">3</span>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Presionar detectar</h3>
+                    <p class="text-sm text-neutral-600">
+                        Toca el botón o activa el modo automático para detección continua.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-white">4</span>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Escuchar resultado</h3>
+                    <p class="text-sm text-neutral-600">
+                        El sistema anuncia por voz: "Billete de quinientos pesos".
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tecnología Section -->
+    <section id="tecnologia" class="py-20 px-6 bg-neutral-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-4">Tecnología Utilizada</h2>
+                <p class="text-lg text-neutral-600">
+                    Stack tecnológico moderno optimizado para rendimiento y accesibilidad.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl border border-neutral-200 overflow-hidden">
+                    <div class="p-6 border-b border-neutral-200">
+                        <h3 class="text-xl font-semibold text-neutral-900">Aplicación Web (PWA)</h3>
+                        <p class="text-neutral-600 mt-1">Versión principal para celulares</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <span class="text-lg">⚡</span>
+                            </div>
+                            <div>
+                                <div class="font-medium text-neutral-900">TensorFlow.js</div>
+                                <div class="text-sm text-neutral-500">Machine Learning en el navegador</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <span class="text-lg">🧠</span>
+                            </div>
+                            <div>
+                                <div class="font-medium text-neutral-900">Teachable Machine</div>
+                                <div class="text-sm text-neutral-500">Modelo de clasificación de imágenes</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <span class="text-lg">🔊</span>
+                            </div>
+                            <div>
+                                <div class="font-medium text-neutral-900">Web Speech API</div>
+                                <div class="text-sm text-neutral-500">Síntesis de voz nativa</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <span class="text-lg">📷</span>
+                            </div>
+                            <div>
+                                <div class="font-medium text-neutral-900">getUserMedia API</div>
+                                <div class="text-sm text-neutral-500">Acceso a cámara del dispositivo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl border border-neutral-200 overflow-hidden">
+                    <div class="p-6 border-b border-neutral-200">
+                        <h3 class="text-xl font-semibold text-neutral-900">Hardware ESP32-CAM</h3>
+                        <p class="text-neutral-600 mt-1">Versión con cámara fija</p>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <span class="text-lg">📡</span>
+                            </div>
+                            <div>
+                                <div class="font-medium text-neutral-900">ESP32-CAM</div>
+                                <div class="text-sm text-neutral-500">Microcontrolador con cámara OV2640</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <span class="text-lg">🌐</span>
+                            </div>
+                            <div>
+                                <div class="font-medium text-neutral-900">Servidor Web integrado</div>
+                                <div class="text-sm text-neutral-500">Interfaz completa servida desde el ESP32</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center">
+                                <span class="text-lg">📶</span>
+                            </div>
+                            <div>
+                                <div class="font-medium text-neutral-900">WiFi</div>
+                                <div class="text-sm text-neutral-500">Conexión en red local</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                <span class="text-lg">💡</span>
+                            </div>
+                            <div>
+                                <div class="font-medium text-neutral-900">Flash LED</div>
+                                <div class="text-sm text-neutral-500">Iluminación controlable</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-white rounded-xl border border-neutral-200 p-8">
+                <h3 class="text-xl font-semibold text-neutral-900 mb-6">Arquitectura del Sistema</h3>
+                <div class="bg-neutral-50 rounded-lg p-6 font-mono text-sm overflow-x-auto">
+                    <pre class="text-neutral-700">
+┌─────────────────┐         ┌─────────────────┐         ┌─────────────────┐
+│                 │         │                 │         │                 │
+│   📷 Cámara     │ ──────▶ │  🧠 Modelo IA   │ ──────▶ │   🔊 Audio      │
+│   (Captura)     │  imagen │  (TensorFlow)   │ result  │   (Voz + Vibra) │
+│                 │         │                 │         │                 │
+└─────────────────┘         └─────────────────┘         └─────────────────┘
+        │                           │                           │
+        │                           │                           │
+        ▼                           ▼                           ▼
+   Celular o               98% precisión              "Billete de
+   ESP32-CAM              &lt;2s respuesta              quinientos pesos"
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentación Section -->
+    <section id="documentacion" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-4">Documentación Técnica</h2>
+                <p class="text-lg text-neutral-600">
+                    Todo lo que necesitas saber para usar, modificar o contribuir al proyecto.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-neutral-200 hover:border-primary-300 transition-colors">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="book-open" class="icon text-primary-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Guía de Usuario</h3>
+                    <p class="text-sm text-neutral-600 mb-4">
+                        Instrucciones paso a paso para usar la aplicación.
+                    </p>
+                    <a href="#" class="text-primary-600 text-sm font-medium hover:underline">Leer guía →</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200 hover:border-primary-300 transition-colors">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="code-2" class="icon text-primary-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">API Reference</h3>
+                    <p class="text-sm text-neutral-600 mb-4">
+                        Documentación técnica del código y endpoints.
+                    </p>
+                    <a href="#" class="text-primary-600 text-sm font-medium hover:underline">Ver API →</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200 hover:border-primary-300 transition-colors">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="database" class="icon text-primary-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Dataset</h3>
+                    <p class="text-sm text-neutral-600 mb-4">
+                        Información sobre el conjunto de datos de entrenamiento.
+                    </p>
+                    <a href="#" class="text-primary-600 text-sm font-medium hover:underline">Ver dataset →</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200 hover:border-primary-300 transition-colors">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="cpu" class="icon text-primary-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">ESP32-CAM Setup</h3>
+                    <p class="text-sm text-neutral-600 mb-4">
+                        Guía de instalación y configuración del hardware.
+                    </p>
+                    <a href="#" class="text-primary-600 text-sm font-medium hover:underline">Ver guía →</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200 hover:border-primary-300 transition-colors">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="brain" class="icon text-primary-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Entrenar Modelo</h3>
+                    <p class="text-sm text-neutral-600 mb-4">
+                        Cómo entrenar tu propio modelo con Teachable Machine.
+                    </p>
+                    <a href="#" class="text-primary-600 text-sm font-medium hover:underline">Ver tutorial →</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl border border-neutral-200 hover:border-primary-300 transition-colors">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="git-branch" class="icon text-primary-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-neutral-900 mb-2">Contribuir</h3>
+                    <p class="text-sm text-neutral-600 mb-4">
+                        Guía para contribuir al proyecto open source.
+                    </p>
+                    <a href="#" class="text-primary-600 text-sm font-medium hover:underline">Contribuir →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Especificaciones Técnicas -->
+    <section class="py-20 px-6 bg-neutral-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-neutral-900 mb-12 text-center">Especificaciones Técnicas</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl border border-neutral-200 overflow-hidden">
+                    <div class="p-6 bg-neutral-900 text-white">
+                        <h3 class="text-lg font-semibold">Modelo de IA</h3>
+                    </div>
+                    <div class="p-6">
+                        <table class="w-full text-sm">
+                            <tbody class="divide-y divide-neutral-200">
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Plataforma</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">Teachable Machine</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Framework</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">TensorFlow.js</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Clases</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">7 (6 billetes + nada)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Imágenes de entrenamiento</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">2,000+</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Precisión</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">~98%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Épocas de entrenamiento</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">80</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl border border-neutral-200 overflow-hidden">
+                    <div class="p-6 bg-neutral-900 text-white">
+                        <h3 class="text-lg font-semibold">Hardware ESP32-CAM</h3>
+                    </div>
+                    <div class="p-6">
+                        <table class="w-full text-sm">
+                            <tbody class="divide-y divide-neutral-200">
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Microcontrolador</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">ESP32-S (AI-Thinker)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Cámara</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">OV2640 (2MP)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Resolución</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">640x480 (VGA)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Conectividad</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">WiFi 802.11 b/g/n</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">PSRAM</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">4MB</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 text-neutral-500">Alimentación</td>
+                                    <td class="py-3 text-neutral-900 font-medium text-right">5V / 2A</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Descargar Section -->
+    <section id="descargar" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-4">Descargar</h2>
+                <p class="text-lg text-neutral-600">
+                    Elige la versión que mejor se adapte a tus necesidades.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl border-2 border-primary-200 p-8">
+                    <div class="inline-flex items-center gap-2 bg-primary-50 text-primary-700 px-3 py-1 rounded-full text-sm font-medium mb-4">
+                        Recomendado
+                    </div>
+                    <h3 class="text-2xl font-bold text-neutral-900 mb-2">App Web (Celular)</h3>
+                    <p class="text-neutral-600 mb-6">
+                        Usa la cámara de tu celular. Mayor precisión y portabilidad.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            Mayor precisión (mejor cámara)
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            Sin instalación
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            Funciona offline
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            Portátil
+                        </li>
+                    </ul>
+                    <a href="#" class="block w-full bg-primary-600 text-white text-center py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors">
+                        Abrir aplicación web
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-xl border border-neutral-200 p-8">
+                    <h3 class="text-2xl font-bold text-neutral-900 mb-2">ESP32-CAM</h3>
+                    <p class="text-neutral-600 mb-6">
+                        Cámara fija para uso en escritorio o punto de venta.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            Cámara fija (manos libres)
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            Flash integrado
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            Bajo costo (~$150 MXN)
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-neutral-600">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            Open source
+                        </li>
+                    </ul>
+                    <a href="#" class="block w-full bg-neutral-100 text-neutral-700 text-center py-3 rounded-lg font-medium hover:bg-neutral-200 transition-colors">
+                        Descargar código Arduino
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colaboradores Section -->
+    <section class="py-16 px-6 bg-white border-t border-neutral-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-sm font-medium text-neutral-500 uppercase tracking-wider mb-4">En colaboración con</p>
+                <div class="flex flex-wrap justify-center items-center gap-12">
+                    <!-- Logo Exara Studio -->
+                    <div class="flex flex-col items-center gap-3">
+                        <img src="logo-exara.png" alt="Exara Studio" class="h-20 w-20 rounded-xl">
+                        <span class="text-neutral-600 font-medium">Exara Studio</span>
+                    </div>
+                    
+                    <!-- Espacio para más colaboradores -->
+                    <div class="flex flex-col items-center gap-3 opacity-40">
+                        <div class="h-20 w-20 rounded-xl bg-neutral-200 flex items-center justify-center">
+                            <span class="text-neutral-400 text-xs text-center px-2">Tu logo aquí</span>
+                        </div>
+                        <span class="text-neutral-400 font-medium">Colaborador</span>
+                    </div>
+                    
+                    <div class="flex flex-col items-center gap-3 opacity-40">
+                        <div class="h-20 w-20 rounded-xl bg-neutral-200 flex items-center justify-center">
+                            <span class="text-neutral-400 text-xs text-center px-2">Tu logo aquí</span>
+                        </div>
+                        <span class="text-neutral-400 font-medium">Colaborador</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acerca de Section -->
+    <section class="py-20 px-6 bg-neutral-900 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Acerca del Proyecto</h2>
+                    <p class="text-neutral-300 mb-6 leading-relaxed">
+                        BilletesMX es un proyecto desarrollado por <strong class="text-white">Exara Studio</strong>, 
+                        enfocado en crear tecnología accesible que mejore la calidad de vida de las personas 
+                        con discapacidad visual en México.
+                    </p>
+                    <p class="text-neutral-300 mb-8 leading-relaxed">
+                        Este proyecto es <strong class="text-white">código abierto</strong> y está disponible 
+                        para que cualquier persona o institución pueda usarlo, modificarlo y distribuirlo 
+                        libremente bajo la licencia MIT.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="inline-flex items-center gap-2 bg-white text-neutral-900 px-5 py-2.5 rounded-lg font-medium hover:bg-neutral-100 transition-colors">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                            Ver en GitHub
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 text-neutral-300 hover:text-white transition-colors">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                            Contactar
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-neutral-800 rounded-xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="logo-exara.png" alt="Exara Studio" class="w-16 h-16 rounded-xl">
+                        <div>
+                            <div class="text-xl font-bold">Exara Studio</div>
+                            <div class="text-neutral-400">Fresnillo, Zacatecas, México</div>
+                        </div>
+                    </div>
+                    <p class="text-neutral-400 text-sm">
+                        Desarrollamos soluciones tecnológicas innovadoras con enfoque en 
+                        accesibilidad, educación y automatización. Creemos que la tecnología 
+                        debe ser una herramienta para mejorar la vida de todas las personas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-neutral-950 text-neutral-400">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white text-xl">💵</span>
+                        </div>
+                        <span class="font-bold text-xl text-white">BilletesMX</span>
+                    </div>
+                    <p class="text-sm mb-4">
+                        Detector de billetes mexicanos con inteligencia artificial para 
+                        personas con discapacidad visual.
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-neutral-800">
+                        <img src="logo-exara.png" alt="Exara Studio" class="h-8 w-8 rounded">
+                        <span class="text-sm text-neutral-500">by Exara Studio</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Producto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#caracteristicas" class="hover:text-white transition-colors">Características</a></li>
+                        <li><a href="#como-funciona" class="hover:text-white transition-colors">Cómo funciona</a></li>
+                        <li><a href="#descargar" class="hover:text-white transition-colors">Descargar</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Recursos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#documentacion" class="hover:text-white transition-colors">Documentación</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API Reference</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">GitHub</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Reportar bug</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Licencia MIT</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacidad</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Términos</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-neutral-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-4">
+                    <img src="logo-exara.png" alt="Exara Studio" class="h-8 w-8 rounded">
+                    <p class="text-sm">
+                        © 2025 Exara Studio. Hecho con ❤️ en México.
+                    </p>
+                </div>
+                <p class="text-sm">
+                    Proyecto de código abierto bajo licencia MIT.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
